@@ -25,6 +25,13 @@ jobs:
             git push
           fi
       - run: gradle assembleDebug --no-daemon
+      - name: Verify APK
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          ls -l $APK
+          $BT/aapt dump badging $APK | head -8
+          $BT/apksigner verify --verbose --print-certs $APK
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "APK build ${{ github.run_number }}" --notes "Debug build"
