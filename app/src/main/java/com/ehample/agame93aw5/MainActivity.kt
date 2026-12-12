@@ -160,6 +160,7 @@ class MainActivity : Activity() {
         }
         @JavascriptInterface fun notify(t: String, m: String) {
             runOnUiThread {
+                if (Build.VERSION.SDK_INT < 26) return@runOnUiThread
                 val go = {
                     val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                     nm.createNotificationChannel(NotificationChannel("w2a", "App", NotificationManager.IMPORTANCE_DEFAULT))
